@@ -9,6 +9,7 @@ RUN npm install
 COPY . .
 
 ENV PORT=5173
+ENV BASE_PATH-/
 
 RUN npm run build
 
