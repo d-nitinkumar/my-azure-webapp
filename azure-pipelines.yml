@@ -12,7 +12,7 @@ pool:
 variables:
   dockerRegistryServiceConnection: 'c39f07ed-9006-44a7-826a-7a923872f8e3'
   imageRepository: 'jkcfweb'
-  dockerfilePath: '$(Build.SourcesDirectory)/dockerfile'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
   tag: '$(Build.BuildId)'
   containerRegistry: 'jkcfacr2026-ambuhtcch0gnh8fu.azurecr.io'
@@ -23,9 +23,9 @@ steps:
   inputs:
     command: buildAndPush
     repository: $(imageRepository)
-    Dockerfile: $(dockerfilePath)
+    Dockerfile: $(DockerfilePath)
     buildContext: $(buildContext)
-    containerRegistry: $(dockerRegistryServiceConnection)
+    containerRegistry: $(DockerRegistryServiceConnection)
     tags: |
       $(tag)
       latest
