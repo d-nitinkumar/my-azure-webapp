@@ -3,6 +3,7 @@
 # https://docs.microsoft.com/azure/devops/pipelines/languages/docker
 
 
+
 trigger:
 - main
 
@@ -19,14 +20,24 @@ variables:
 
 steps:
 - task: Docker@2
-  displayName: Build and push Frontend image
+  displayName: Build Frontend image
   inputs:
-    command: buildAndPush
+    command: build
     repository: $(imageRepository)
     Dockerfile: $(dockerfilePath)
     buildContext: $(buildContext)
     containerRegistry: $(dockerRegistryServiceConnection)
     arguments: '--build-arg VITE_API_BASE_URL=https://jkcf-web-test.iqctlab.com'
+    tags: |
+      $(tag)
+      latest
+
+- task: Docker@2
+  displayName: Push Frontend image
+  inputs:
+    command: push
+    repository: $(imageRepository)
+    containerRegistry: $(dockerRegistryServiceConnection)
     tags: |
       $(tag)
       latest
