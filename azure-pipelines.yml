@@ -23,9 +23,9 @@ steps:
   inputs:
     command: buildAndPush
     repository: $(imageRepository)
-    Dockerfile: $(DockerfilePath)
+    Dockerfile: $(dockerfilePath)
     buildContext: $(buildContext)
-    containerRegistry: $(DockerRegistryServiceConnection)
+    containerRegistry: $(dockerRegistryServiceConnection)
     tags: |
       $(tag)
       latest
