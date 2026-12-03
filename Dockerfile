@@ -1,3 +1,4 @@
+
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -19,7 +20,9 @@ FROM nginx:alpine
 
 COPY --from=build /app/dist/public /usr/share/nginx/html
 
-RUN sed -i 's/listen       80;/listen       8080;/' /etc/nginx/conf.d/default.conf
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+RUN mkdir -p /var/www/certbot/.well-known/acme-challenge
 
 EXPOSE 8080
 
