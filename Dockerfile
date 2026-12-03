@@ -1,4 +1,3 @@
-
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -8,9 +7,11 @@ RUN npm install
 
 COPY . .
 
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
+
 ENV PORT=5173
 ENV BASE_PATH=/
-ENV VITE_API_BASE_URL=http://4.144.5.61
 
 RUN npm run build
 
