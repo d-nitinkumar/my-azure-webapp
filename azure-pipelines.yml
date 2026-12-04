@@ -27,7 +27,7 @@ steps:
     Dockerfile: $(dockerfilePath)
     buildContext: $(buildContext)
     containerRegistry: $(dockerRegistryServiceConnection)
-    arguments: '--build-arg VITE_API_BASE_URL=https://jkcf-web-test.iqctlab.com'
+    arguments: '--build-arg VITE_API_BASE_URL=https://jkcf-api-test.iqctlab.com'
     tags: |
       $(tag)
       latest
