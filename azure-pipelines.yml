@@ -27,7 +27,7 @@ steps:
     Dockerfile: $(dockerfilePath)
     buildContext: $(buildContext)
     containerRegistry: $(dockerRegistryServiceConnection)
-    arguments: '--build-arg VITE_API_BASE_URL=https://jkcf-api-test.iqctlab.com'
+    arguments: '--build-arg BASE_PATH=/ --build-arg EVENTS_TIME_ZONE=UTC --build-arg VITE_API_BASE_URL=https://jkcf-api-test.iqctlab.com'
     tags: |
       $(tag)
       latest
