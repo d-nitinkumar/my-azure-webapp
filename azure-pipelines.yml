@@ -28,12 +28,19 @@ steps:
     Dockerfile: $(dockerfilePath)
     buildContext: $(buildContext)
     containerRegistry: $(dockerRegistryServiceConnection)
+    
     arguments: >-
       --build-arg BASE_PATH=/
       --build-arg EVENTS_TIME_ZONE=UTC
       --build-arg VITE_API_BASE_URL=https://jkcf-api-test.iqctlab.com
       --build-arg VITE_ORGANIZATION_NAME="JKCF Foundation"
       --build-arg VITE_ORGANIZATION_SHORT_NAME=JKCF
+      --build-arg VITE_BRAND_LOGO_PATH=/logo.svg
+      --build-arg VITE_BRAND_ICON_PATH=/favicon.svg
+      --build-arg VITE_BRAND_PRIMARY_COLOR=#1A4E7A
+      --build-arg VITE_BRAND_ACCENT_COLOR=#D9A300
+      --build-arg VITE_SUPPORT_EMAIL=community@example.com
+      
     tags: |
       $(tag)
       latest
