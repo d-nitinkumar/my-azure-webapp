@@ -15,7 +15,7 @@ resources:
 
 variables:
   # Azure Container Registry Service Connection
-  dockerRegistryServiceConnection: 'jkcfacr2026'
+  dockerRegistryServiceConnection: 'jkcfarc2026'
 
   # ACR Configuration
   containerRegistry: 'jkcfarc2026.azurecr.io'
