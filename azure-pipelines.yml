@@ -17,7 +17,7 @@ variables:
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
   tag: '$(Build.BuildId)'
-  containerRegistry: 'jkcfacr2026-ambuhtcch0gnh8fu.azurecr.io'
+  containerRegistry: 'jkcfarc2026.azurecr.io'
 
 steps:
 - task: Docker@2
