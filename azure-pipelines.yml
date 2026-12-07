@@ -12,7 +12,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  dockerRegistryServiceConnection: 'c39f07ed-9006-44a7-826a-7a923872f8e3'
+  dockerRegistryServiceConnection: 'jkcfacr2026'
   imageRepository: 'jkcfweb'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
